@@ -1,0 +1,11 @@
+# 二进制与构建产物
+*.apk binary
+*.idsig binary
+*.dex binary
+*.so binary
+*.jar binary
+
+# 本地临时
+/tmp/
+*.log
+.DS_Store

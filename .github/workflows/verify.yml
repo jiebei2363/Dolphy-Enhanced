@@ -1,0 +1,33 @@
+name: Verify APK
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 校验 SHA-256
+        run: |
+          cd dist
+          sha256sum -c SHA256SUMS
+
+      - name: 安装 Android build-tools（用于 apksigner / aapt）
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq aapt apksigner
+
+      - name: 校验签名
+        run: |
+          apksigner verify --print-certs dist/Dolphy-Enhanced-3.6-enhanced.apk | tee /tmp/certs.txt
+          grep -q "f4cb5e8e48afb39d23eef3d9ed45f094a5d81d053c121117508981ed03d10bcf" /tmp/certs.txt
+
+      - name: 校验包信息
+        run: |
+          aapt dump badging dist/Dolphy-Enhanced-3.6-enhanced.apk | head -1
+          aapt dump badging dist/Dolphy-Enhanced-3.6-enhanced.apk | grep -q "com.droid.dolphy"

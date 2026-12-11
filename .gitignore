@@ -1,0 +1,8 @@
+# 本仓库只分发已构建的 APK，不包含源码树
+*.keystore
+*.jks
+*.p12
+*.pem
+.env
+.env.*
+/local/
