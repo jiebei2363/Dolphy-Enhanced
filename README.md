@@ -16,9 +16,18 @@
 
 ## 下载
 
-| 文件 | 大小 | SHA-256 |
+**推荐：从 Release 下载**（不经过 git，速度最快）
+
+```bash
+curl -LO https://github.com/jiebei2363/Dolphy-Enhanced/releases/download/v3.6-enhanced/Dolphy-Enhanced-3.6-enhanced.apk
+```
+
+| 位置 | 大小 | SHA-256 |
 | --- | --- | --- |
-| [`dist/Dolphy-Enhanced-3.6-enhanced.apk`](dist/Dolphy-Enhanced-3.6-enhanced.apk) | 40,376,398 B（38.5 MiB） | `f992280915b33eed14eb9842d1c020f4da829f7c8c1642f622f96b49112a9c8b` |
+| [Release `v3.6-enhanced`](https://github.com/jiebei2363/Dolphy-Enhanced/releases/tag/v3.6-enhanced) | 40,376,398 B（38.5 MiB） | `f992280915b33eed14eb9842d1c020f4da829f7c8c1642f622f96b49112a9c8b` |
+| [`dist/Dolphy-Enhanced-3.6-enhanced.apk`](dist/Dolphy-Enhanced-3.6-enhanced.apk)（仓库内镜像） | 40,376,398 B（38.5 MiB） | 同上 |
+
+> `dist/` 里是同一份文件的 git 镜像，`git clone` 会连带下载 40 MB；只想装机走 Release 直链即可。
 
 校验方式：
 
